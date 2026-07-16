@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./3style.css">
+    <title>Share Your Story | 90's Indian Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #0f0e0e;
+            color: #333;
+        }
+
+
+        nav {
+            background-color: #121111;
+            padding: 10px 0;
+        }
+        
+
+        nav ul {
+            list-style-type: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        section.story-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.445);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.942);
+            margin-top:120px;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        section.story-form h2 {
+            font-size: 39px;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        section.story-form form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 400px;
+            margin: auto;
+        }
+
+        section.story-form label {
+            margin: 10px 0;
+            font-size: 30px;
+            color: black
+        }
+
+        section.story-form input,
+        section.story-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        section.story-form button {
+            padding: 15px 30px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size:larger;
+        }
+
+        section.story-form button:hover {
+            background-color: #1976D2;
+        }
+
+        /* ================= COMMUNITY STORIES ================= */
+
+        .community-section {
+            width: 70%;
+            margin: 40px auto;
+            padding: 35px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+        }
+
+        .community-section h2 {
+            text-align: center;
+            font-size: 40px;
+            color: #f5f514;
+            margin-bottom: 30px;
+        }
+
+        /* Story Card */
+
+        .story-card {
+            background: #fff;
+            border-left: 8px solid #2196F3;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+            transition: .3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .25);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .story-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #2196F3;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .story-user h3 {
+            margin: 0;
+            color: #004aad;
+        }
+
+        .story-user p {
+            margin: 3px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .story-date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .story-text {
+            margin-top: 18px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        main{
+            margin-top:120px;     /*change*/
+        }
+        
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="navigation">
+            <input type="checkbox" id="check">
+            <label for="check" class="check_btn">
+                <i class="fas fa-bars"></i>
+            </label>
+            <label class="logo"> RETRO REVIVAL </label>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="explore games .html">Explore Games</a></li>
+                <li><a href="share your story .html">Share Your Story</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="story-form">
+        <h2>Submit Your Story</h2>                    
+        <form id="storyForm">
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Your Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="story">Your Story:</label>
+            <textarea id="story" name="story" rows="5" required></textarea>
+
+            <button type="submit">Share Your Story</button>
+        </form>
+    </section>
+    <section class="community-section">
+        <h2>💬 Community Stories</h2>
+
+        <div id="storiesContainer"></div>
+    </section>
+
+    <div class="footer">
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 RETRO REVIVAL. All rights reserved.</p>
+                <div class="social-icons">
+                    <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-twitter"></ion-icon></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-instagram"></ion-icon></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-linkedin"></ion-icon></ion-icon></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById("storyForm");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const story = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                story: document.getElementById("story").value
+            };
+            try {
+                const response = await fetch("http://localhost:5000/api/stories", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(story)
+                });
+                if (response.ok) {
+                    alert("🎉 Thank you! Your childhood memory has been added to the Retro Revival community.");
+                    form.reset();
+                    loadStories();
+                }
+            } catch (err) {
+                alert("Server Error");
+                console.log(err);
+            }
+        });
+        async function loadStories() {
+            try {
+                const response = await fetch("http://localhost:5000/api/stories");
+                const stories = await response.json();
+                const container = document.getElementById("storiesContainer");
+                container.innerHTML = "";
+                stories.forEach((story) => {
+
+                    container.innerHTML += `
+
+        <div class="story-card">
+
+            <div class="story-header">
+
+                <div class="story-user">
+
+                    <div class="avatar">
+                        ${story.name.charAt(0).toUpperCase()}
+                    </div>
+
+                    <div>
+                        <h3>${story.name}</h3>
+                        <p>${story.email}</p>
+                    </div>
+
+                </div>
+
+                <div class="story-date">
+                    ${new Date(story.createdAt).toLocaleDateString()}
+                </div>
+
+            </div>
+
+            <div class="story-text">
+                ${story.story}
+            </div>
+
+            <button class="like-btn" onclick="likeStory('${story._id}')">
+                ❤️ ${story.likes}
+            </button>
+
+        </div>
+
+        `;
+
+                });
+            }
+            catch (err) {
+                console.log(err);
+            }
+        }
+        loadStories();
+        async function likeStory(id) {
+
+            try {
+
+                await fetch(`http://localhost:5000/api/stories/${id}/like`, {
+
+                    method: "PUT"
+
+                });
+
+        loadStories();
+
+            } catch (error) {
+
+                console.log(error);
+
+            }
+
+        }
+
+    </script>
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
